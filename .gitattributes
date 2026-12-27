@@ -3,3 +3,4 @@
 *.zip binary
 *.png binary
 *.pub text eol=lf
+client/files/config/freecam.json -text whitespace=cr-at-eol

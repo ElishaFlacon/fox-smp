@@ -1,0 +1,19 @@
+{
+  "collision": {
+    "ignoreAll": false,
+    "ignoreTransparent": false,
+    "ignoreOpenable": false,
+    "ignoreCustom": false,
+    "alwaysCheck": true
+  },
+  "servers": {
+    "mode": "WHITELIST",
+    "whitelist": [
+      "148.253.208.80:25674",
+      "188.127.241.247:25873",
+      "kotiki.fluffy-paws.fun",
+      "kotiki.fluffy-paws.fun:25873"
+    ],
+    "blacklist": []
+  }
+}

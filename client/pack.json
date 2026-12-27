@@ -1,7 +1,8 @@
 {
-  "revision": 9,
-  "headline": "FOX Music 1.0.1 и FOX-PoE 1.6.0",
+  "revision": 10,
+  "headline": "Белый список Freecam",
   "install": {
+    "config/freecam.json": "1ef078c6f713285b9a91df6fe08b835c00a4d0b800e2776caad421d8656a5146,f825f3499818dc1ad81a6c929f4d1d763523e4654fb0668d474fe3566e978fa5,25192bed1c641051608a16806273eeca509b83b7e7fa11089f33db46f5758b64,39d34c232cfbf4ed3568ef6717f7c71b2581de9baaa7aabcea375ad1f23e0740",
     "mods/FOX-PoE-Client-1.6.0+26.4.jar": "-",
     "mods/FOX-Music-Client-1.0.1+26.4.jar": "-"
   },
