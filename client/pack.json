@@ -1,0 +1,12 @@
+{
+  "revision": 4,
+  "headline": "Новые качества снаряжения",
+  "install": {
+    "mods/FOX-PoE-Client-1.6.0+26.4.jar": "-"
+  },
+  "remove": {
+    "mods/FOX-PoE-Client-1.3.1+26.4.jar": "f1ab6e1dd9cc1202013de553ad22eab63c63967c265f2ae1e2c22a9c79228c29",
+    "mods/FOX-PoE-Client-1.4.0+26.4.jar": "984bdf5e406bcd4b62128bbefb7e4cf8e9d339dbae1704a8a20286bfad4a0304",
+    "mods/FOX-PoE-Client-1.5.0+26.4.jar": "5367d96ac5c998d9f7e0719e5bcc60c05e4b9e71283b336059f6ee06a5271f64"
+  }
+}

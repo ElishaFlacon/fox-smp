@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "foxupdater",
+  "name": "FOX Updater",
+  "version": "1.0.0+26.4",
+  "description": "Проверка и установка обновлений FOX SMP из GitHub Releases.",
+  "environment": "client",
+  "entrypoints": {"client": ["fox.updater.FoxUpdater"]},
+  "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.4", "java": ">=25", "fabric-api": "*"}
+}

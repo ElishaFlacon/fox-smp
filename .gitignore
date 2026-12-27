@@ -1,0 +1,13 @@
+/build/
+/private/
+*.pem
+*.key
+*.env
+.env
+__pycache__/
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+*.class
