@@ -20,3 +20,14 @@
 - <a href="client">Клиент</a> — файлы для обновления уже установленной сборки.
 - <a href="server">Сервер</a> — история сборки. Обновляем вручную.
 - <a href="tools">Сборка и выпуск</a> — как подготовить следующий релиз.
+
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+
+<p align="center">
+    <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=cf783d&amp;height=64&amp;section=footer" alt=""/>
+</p>
