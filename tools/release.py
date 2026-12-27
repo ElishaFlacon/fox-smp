@@ -25,6 +25,9 @@ def init():
 
 def build():
     import tempfile
+    meta=json.loads((src/'fabric.mod.json').read_text('utf8'))
+    assert meta['id']=='foxupdater' and meta['environment']=='client'
+    assert re.fullmatch(r'\d+\.\d+\.\d+\+26\.4',meta['version'])
     cache=Path(os.environ['FOX_MC_CACHE']).resolve()
     cp=os.pathsep.join(map(str,[cache/'client.jar',cache/'cp/*',cache/'*']))
     with tempfile.TemporaryDirectory() as tmp:
@@ -32,6 +35,7 @@ def build():
         with zipfile.ZipFile(out/'FOX-Updater.jar','w') as z:
             for name in ['fabric.mod.json','fox-release.pub']:
                 z.writestr(zipfile.ZipInfo(name),(src/name).read_bytes(),compress_type=8)
+            z.writestr(zipfile.ZipInfo('fox-updater.version'),meta['version'].encode('ascii'))
             for f in sorted(Path(tmp).rglob('*.class')):
                 z.writestr(zipfile.ZipInfo(f.relative_to(tmp).as_posix()),f.read_bytes(),compress_type=8)
     print(out/'FOX-Updater.jar')
@@ -59,10 +63,18 @@ def pack():
             rows.append(f'+\t{path}\t{f.stat().st_size}\t{sha(f)}\t{prior}')
     headline=config['headline']
     assert 0<len(headline)<=60 and not any(ch in headline for ch in '\t\r\n')
-    rows.insert(0,f"FOX1\t26.4\t{rev}\t{bundle.stat().st_size}\t{sha(bundle)}\t{headline}")
-    body=('\n'.join(rows)+'\n').encode()
-    descriptor=out/'fox-update.txt'
-    descriptor.write_bytes(base64.b64encode(key.sign(body))+b'\n'+body)
+    updater=out/'FOX-Updater.jar'
+    with zipfile.ZipFile(updater) as jar:
+        version=jar.read('fox-updater.version').decode('ascii')
+        assert jar.read('fabric.mod.json')==(src/'fabric.mod.json').read_bytes()
+        assert json.loads(jar.read('fabric.mod.json'))['version']==version
+        assert jar.read('fox-release.pub')==pubfile.read_bytes()
+    common=f"26.4\t{rev}\t{bundle.stat().st_size}\t{sha(bundle)}\t{headline}"
+    # Keep the original signed feed intact for 1.0.x clients.
+    for file,header in [('fox-update.txt','FOX1\t'+common),
+                        ('fox-update-v2.txt',f'FOX2\t{common}\t{version}\t{updater.stat().st_size}\t{sha(updater)}')]:
+        body=('\n'.join([header,*rows])+'\n').encode()
+        (out/file).write_bytes(base64.b64encode(key.sign(body))+b'\n'+body)
     subprocess.run(['java','-cp',str(out/'FOX-Updater.jar'),'fox.updater.Installer','verify',str(out)],check=True)
     print('Release tag: 26.4-r'+str(rev))
 

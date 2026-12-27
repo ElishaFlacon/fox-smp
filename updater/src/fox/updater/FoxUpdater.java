@@ -83,13 +83,13 @@ public final class FoxUpdater implements ClientModInitializer {
                 if(Files.exists(Installer.checked(home,"incomplete"))){
                     mc.execute(()->notice(State.CONFLICT,"Проверь .fox-updater/backups",true));return;
                 }
-                var found=Updates.check(root,origin("foxpoe"));
+                var found=Updates.check(root,origin("foxupdater"),origin("foxpoe"));
                 if("done".equals(receipt))Files.deleteIfExists(status);
                 mc.execute(()->{
                     offer=found;
                     if(found!=null){
                         boolean retry=receipt.equals("error")||receipt.equals("pending");
-                        notice(State.AVAILABLE,retry?"Не установлено. Повторить?":found.release().title(),true);
+                        notice(State.AVAILABLE,retry?"Не установлено. Повторить?":found.title(),true);
                     }else if(receipt.equals("done")){
                         notice(State.APPLIED,"Обновление установлено",true);
                     }else{
