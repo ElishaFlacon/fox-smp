@@ -10,14 +10,17 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.FriendsButton;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.toasts.AdvancementToast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.util.Util;
 
 /** Main menu only. No connections to game servers and no hooks into a running world. */
 public final class FoxUpdater implements ClientModInitializer {
     enum State { IDLE, CHECKING, AVAILABLE, DOWNLOADING, READY, CURRENT, FAILED, CONFLICT, APPLIED }
     private State state=State.IDLE;
     private boolean open,consumed;
+    private long shownAt=-1;
     private Updates.Offer offer;
     private String detail="";
     private static final int WIDTH=162, TOP=7, RIGHT=8;
@@ -45,16 +48,32 @@ public final class FoxUpdater implements ClientModInitializer {
         });
     }
     private boolean busy(){return state==State.CHECKING||state==State.DOWNLOADING;}
+    private void notice(State next,String text,boolean show){
+        state=next;
+        detail=text;
+        open=show;
+        shownAt=-1;
+    }
+    private boolean visible(Minecraft mc){
+        if(!open||mc.gui.overlay()!=null)return false;
+        if(state==State.AVAILABLE)return true;
+        // A completed check can arrive while the loading screen still covers the menu.
+        long now=Util.getMillis();
+        if(shownAt<0)shownAt=now;
+        if(now-shownAt>=AdvancementToast.DISPLAY_TIME*mc.gui.toastManager().getNotificationDisplayTimeMultiplier())
+            open=false;
+        return open;
+    }
     private void fail(Exception ex,boolean show){
         System.err.println("[FOX Updater] "+ex.getClass().getSimpleName()+": "+
             (ex instanceof Installer.Conflict?"local file differs":"release check or installation failed"));
         if(ex instanceof Installer.Conflict){
-            state=State.CONFLICT;detail=ex.getMessage();open=true;
-        }else{state=State.FAILED;detail="Проверь подключение к GitHub";open=show;}
+            notice(State.CONFLICT,ex.getMessage(),true);
+        }else notice(State.FAILED,"Проверь подключение к GitHub",show);
     }
     private void check(Minecraft mc,boolean manual){
-        if(busy()||state==State.READY){open=true;return;}
-        state=State.CHECKING;open=manual;
+        if(busy()||state==State.READY){notice(state,detail,true);return;}
+        notice(State.CHECKING,"",manual);
         Thread.ofPlatform().daemon().name("FOX update check").start(()->{
             try{
                 Path root=mc.gameDirectory.toPath().toRealPath();
@@ -62,20 +81,19 @@ public final class FoxUpdater implements ClientModInitializer {
                 Path status=Installer.checked(home,"status");
                 String receipt=Files.isRegularFile(status)?Files.readString(status).strip():"";
                 if(Files.exists(Installer.checked(home,"incomplete"))){
-                    mc.execute(()->{state=State.CONFLICT;detail="Проверь .fox-updater/backups";open=true;});return;
+                    mc.execute(()->notice(State.CONFLICT,"Проверь .fox-updater/backups",true));return;
                 }
                 var found=Updates.check(root,origin("foxpoe"));
                 if("done".equals(receipt))Files.deleteIfExists(status);
                 mc.execute(()->{
                     offer=found;
                     if(found!=null){
-                        state=State.AVAILABLE;
-                        detail=receipt.equals("error")||receipt.equals("pending")?"Не установлено. Повторить?":found.release().title();
-                        open=true;
+                        boolean retry=receipt.equals("error")||receipt.equals("pending");
+                        notice(State.AVAILABLE,retry?"Не установлено. Повторить?":found.release().title(),true);
+                    }else if(receipt.equals("done")){
+                        notice(State.APPLIED,"Обновление установлено",true);
                     }else{
-                        state=receipt.equals("done")?State.APPLIED:State.CURRENT;
-                        detail=state==State.APPLIED?"Обновление установлено":"У тебя последняя версия";
-                        open=manual||state==State.APPLIED;
+                        notice(State.CURRENT,"У тебя последняя версия",manual);
                     }
                 });
             }catch(Exception e){mc.execute(()->fail(e,manual));}
@@ -83,11 +101,11 @@ public final class FoxUpdater implements ClientModInitializer {
     }
     private void download(Minecraft mc){
         var selected=offer;
-        state=State.DOWNLOADING;
+        notice(State.DOWNLOADING,"",true);
         Thread.ofPlatform().daemon().name("FOX update download").start(()->{
             try{
                 Updates.prepare(mc.gameDirectory.toPath().toRealPath(),origin("foxupdater"),selected);
-                mc.execute(()->{state=State.READY;detail="Запусти игру ещё раз";});
+                mc.execute(()->notice(State.READY,"Запусти игру ещё раз",true));
             }catch(Exception e){mc.execute(()->fail(e,true));}
         });
     }
@@ -101,7 +119,7 @@ public final class FoxUpdater implements ClientModInitializer {
     }
     private boolean hit(Minecraft mc,int width,double x,double y){
         int l=width-WIDTH-RIGHT;
-        if(!open)return false;
+        if(!visible(mc))return false;
         var bounds=layout(mc);
         if(x<l||x>=width-RIGHT||y<TOP||y>=TOP+bounds.height())return false;
         if(x>=width-28&&y<TOP+17){open=false;return true;}
@@ -198,7 +216,7 @@ public final class FoxUpdater implements ClientModInitializer {
         }
     }
     private void draw(Minecraft c,GuiGraphicsExtractor g,int w){
-        if(!open)return;
+        if(!visible(c))return;
         int mx=g.mouseX(),my=g.mouseY(),l=w-WIDTH-RIGHT;
         g.nextStratum();
         var bounds=layout(c);

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "foxupdater",
   "name": "FOX Updater",
-  "version": "1.0.1+26.4",
+  "version": "1.0.2+26.4",
   "description": "Проверка и установка обновлений FOX SMP из GitHub Releases.",
   "environment": "client",
   "entrypoints": {"client": ["fox.updater.FoxUpdater"]},

@@ -1,6 +1,6 @@
 {
-  "revision": 7,
-  "headline": "Исправлен фон фонотеки",
+  "revision": 8,
+  "headline": "FOX Music 1.0.1 и FOX-PoE 1.6.0",
   "install": {
     "mods/FOX-PoE-Client-1.6.0+26.4.jar": "-",
     "mods/FOX-Music-Client-1.0.1+26.4.jar": "-"
