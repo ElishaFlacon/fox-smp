@@ -6,10 +6,10 @@ CustomNameTags-2.1.0+26.4.jar
 FOX-Core-1.3.1.jar
 FOX-Kitchen-1.1.0+26.4.jar
 FOX-Music-Server-1.0.0+26.4.jar
-FOX-PoE-Server-1.7.0+26.4.jar
+FOX-PoE-Server-1.7.3+26.4.jar
 FOX-Survival-1.0.2+26.4.jar
 FOX-Tab-1.0.0+26.4.jar
-FOX-Talents-1.8.0+26.4.jar
+FOX-Talents-1.9.7+26.4.jar
 LuckPerms-Fabric-5.5.95.jar
 ScalableLux-fabric-mc26.4-0.3.0-alpha.0.10-all.jar
 ServerMonitor-1.1.0+26.4.jar
