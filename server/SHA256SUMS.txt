@@ -1,3 +1,3 @@
 882ac266be744ca43ba00fa87583728e3bdffb366c936c5ad13ef5952c3ddc38  mods/FOX-Music-Server-1.0.0+26.4.jar
-df6b9b6746dd000d7a84087891ec380380d63ba2d733ddc97c57be08bd6035e1  mods/FOX-PoE-Server-1.6.0+26.4.jar
-a2dcb631ad0c4395fe882fc81f3f49cc68013d4c5cf6350f790f3fb62c4d5fd7  mods/FOX-Survival-1.0.1+26.4.jar
+7c7d23339594ea6c3265ad855607dd92e154e02bd4a6cfc9298f8a5ac1602b72  mods/FOX-PoE-Server-1.7.0+26.4.jar
+32d0be9def1bcf0e32fbaa563b0d6846e6c4b6f797e48820a0a90de4cbfdc01d  mods/FOX-Survival-1.0.2+26.4.jar
