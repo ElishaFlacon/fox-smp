@@ -1,11 +1,11 @@
 {
-  "revision": 14,
-  "headline": "Двойной клик и Mouse Tweaks в мешочке",
+  "revision": 15,
+  "headline": "Мешочек снова в инвентаре с Mouse Tweaks",
   "install": {
     "config/freecam.json": "1ef078c6f713285b9a91df6fe08b835c00a4d0b800e2776caad421d8656a5146,f825f3499818dc1ad81a6c929f4d1d763523e4654fb0668d474fe3566e978fa5,25192bed1c641051608a16806273eeca509b83b7e7fa11089f33db46f5758b64,39d34c232cfbf4ed3568ef6717f7c71b2581de9baaa7aabcea375ad1f23e0740",
     "mods/FOX-PoE-Client-1.7.0+26.4.jar": "-",
     "mods/FOX-Music-Client-1.0.1+26.4.jar": "-",
-    "mods/FOX-Talents-1.9.8+26.4.jar": "-"
+    "mods/FOX-Talents-1.9.9+26.4.jar": "-"
   },
   "remove": {
     "mods/FOX-PoE-Client-1.3.1+26.4.jar": "f1ab6e1dd9cc1202013de553ad22eab63c63967c265f2ae1e2c22a9c79228c29",
@@ -15,6 +15,7 @@
     "mods/FOX-PoE-Client-1.6.0+26.4.jar": "3a36d14d53bfef24e8bfea60f4d649f8159daef7e43f8888df0df0bd4862941a",
     "mods/FOX-PoE-Client-1.6.1+26.4.jar": "98e31e74c52ac0c5a5c0f6e23de0bb63f4c8e542c08820080b2f5ed0e5b1e07f",
     "mods/FOX-Talents-1.9.6+26.4.jar": "a17f5536b89c8e60ee36301171b70b1652fc8f7e690dc07ac5365d91282770cd",
-    "mods/FOX-Talents-1.9.7+26.4.jar": "4255715a6a394861e5f6903cf497340d62906e58228a9ce28b9ed462bb22bd43"
+    "mods/FOX-Talents-1.9.7+26.4.jar": "4255715a6a394861e5f6903cf497340d62906e58228a9ce28b9ed462bb22bd43",
+    "mods/FOX-Talents-1.9.8+26.4.jar": "5c8a6252cbedfc8601acfa844ac80d8662cb9afe1f455d1f529437d804c6ad20"
   }
 }
